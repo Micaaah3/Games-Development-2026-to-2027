@@ -1,23 +1,16 @@
-#Main Idea
-For the creating of the script that showing a text I will firstly create a simple reusable C# script called "KK_TetxtScript" it will contain 2 functions one will be called "ShowText(string message)" which will be take a string argument
-as a specific message that will be displayed and another one will be called "ClearText()"
+All files could be found in directory "../Kostiantyn Kryvenko/Assigment2"
 
-#Main Components
-  - Canvas: Called a "TextDisplay" and provide a UI for the text is displayed
-  - TextMeshPro: Display and Control the text settings
-  - Text display script: Allows message to be displayed and cleared
-  - TextDisplayManager: An empty GameObject that holds the script
+Components:
+  - KK_TextScript This script is attached to TextManagerPro component, it gets the TMP component and keep it in a variable, in this script you can find ShowText(string message), EditPosition(float x, float y), ClearText(),ChangeSize(int size), and ChangeColor(Color color)
+functions that allows to control the text and its properties
+  - KK_TestText this is the script that attached to an empty game object called a TextDisplayManager this script is used to control the text by using functions from KK_TextScript, it clone the by pressing the return button it creates a clone of a text at the centre 
+  of the scrip and when "space" button pressed it applies changes to this clone by using all functions from KK_TextScript with random value
 
-#Setup Instruction
-  1. Add a TextMeshPro 
-  2. Create an empty game object called TextDisplayManager
-  3. Attach script to TextDisplayManager
-  4. Attach the TextMeshPro to the Display Text field in the Inspector
+  - "TextDisplay 1" prefab of the TMP object where is canvas is parent of TMP object itself
+  - "TextDisplayManager" prefab of an empty game object with attached script for text managing
 
-#How to Use
-  Call the ShowText() function and provide a message to display it on screen
-  Call the ClearText() function to remove the text from the screen
-
-
-#Additional Iformation
-All of the elements that described above are located in folder called "Assigment2" Script is located at the scripts folder, prefab is located at prefab folder, and scene in scenes folder 
+How to use:
+1. Create an empty scene and drag the "TextDisplayManger" prefab in hierarchy
+2. In "TextDisplayManger" inspector you will find a field saying "Text Clone Template". Drag "TextDisplay1" prefab into there.
+3. Press play and after scene loaded press "Enter" you should see a red text saying a "New Text"
+4. Press "Space" to see changes, you should see a random number from 0 to 9, with different size, position and blue color
